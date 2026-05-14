@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Price Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo-line">
+    <div class="logo-icon">🏠</div>
+    <h1>House <span>Price</span> Predictor</h1>
+  </div>
+  <p class="tagline">Machine Learning · Gradient Boosting · Real Estate Valuation</p>
+</header>
+
+<!-- ══ MAIN ══ -->
+<main class="container">
+
+  <!-- LEFT — Form Card -->
+  <div class="card">
+    <div class="card-title">Property Details</div>
+
+    <form id="predForm" novalidate>
+      <div class="form-grid">
+
+        <!-- Area -->
+        <div class="field">
+          <label for="area">Area (sq ft)</label>
+          <input type="number" id="area" name="area"
+                 placeholder="e.g. 1800" min="300" max="10000" required />
+        </div>
+
+        <!-- Year Built -->
+        <div class="field">
+          <label for="year_built">Year Built</label>
+          <input type="number" id="year_built" name="year_built"
+                 placeholder="e.g. 2005" min="1900" max="2024" required />
+        </div>
+
+        <!-- Bedrooms -->
+        <div class="field">
+          <label for="bedrooms">Bedrooms</label>
+          <input type="number" id="bedrooms" name="bedrooms"
+                 placeholder="e.g. 3" min="1" max="10" required />
+        </div>
+
+        <!-- Bathrooms -->
+        <div class="field">
+          <label for="bathrooms">Bathrooms</label>
+          <input type="number" id="bathrooms" name="bathrooms"
+                 placeholder="e.g. 2" min="1" max="8" required />
+        </div>
+
+        <!-- Floors -->
+        <div class="field">
+          <label for="floors">Floors</label>
+          <select id="floors" name="floors">
+            <option value="1">1 Floor</option>
+            <option value="2" selected>2 Floors</option>
+            <option value="3">3 Floors</option>
+            <option value="4">4 Floors</option>
+            <option value="5">5 Floors</option>
+          </select>
+        </div>
+
+        <!-- Garage -->
+        <div class="field">
+          <label for="garage">Garage Spaces</label>
+          <select id="garage" name="garage">
+            <option value="0">No Garage</option>
+            <option value="1" selected>1 Car</option>
+            <option value="2">2 Cars</option>
+            <option value="3">3 Cars</option>
+            <option value="4">4 Cars</option>
+          </select>
+        </div>
+
+        <!-- Location Score — full width -->
+        <div class="field full">
+          <div class="range-wrap">
+            <div class="range-header">
+              <label for="locationScore">Location Score</label>
+              <span class="range-value" id="scoreDisplay">5</span>
+            </div>
+            <input type="range" id="locationScore" name="location_score"
+                   min="1" max="10" value="5" step="1" />
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div class="error-msg" id="errorMsg"></div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-predict" id="btnPredict">
+          <div class="spinner"></div>
+          <span class="btn-text">Predict Price</span>
+        </button>
+
+      </div><!-- /form-grid -->
+    </form>
+  </div><!-- /card -->
+
+  <!-- RIGHT — Result Panel -->
+  <div class="result-panel">
+    <div class="card">
+      <div class="card-title">Estimated Value</div>
+
+      <!-- Placeholder state -->
+      <div id="placeholder" class="result-placeholder">
+        <div class="house-icon">🏡</div>
+        <p>Fill in the property details on the left<br>and click <strong>Predict Price</strong> to get an estimate.</p>
+      </div>
+
+      <!-- Result state -->
+      <div id="resultContent" class="result-content">
+
+        <div class="price-display">
+          <div class="price-label">Predicted Market Value</div>
+          <div class="price-main" id="resPrice">—</div>
+          <div class="price-range">
+            Range: <span id="resRangeLow">—</span> – <span id="resRangeHigh">—</span>
+          </div>
+          <span class="badge" id="resCategory">—</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-key">Area</div>
+            <div class="metric-val" id="resArea">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-key">Beds / Baths</div>
+            <div class="metric-val" id="resBeds">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-key">Floors</div>
+            <div class="metric-val" id="resBaths">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-key">House Age</div>
+            <div class="metric-val" id="resAge">—</div>
+          </div>
+        </div>
+
+        <div class="score-bar-wrap">
+          <div class="range-header" style="margin-bottom:8px;">
+            <label style="margin:0;">Location Score</label>
+            <span class="range-value" id="scoreVal">—</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+        </div>
+
+      </div><!-- /result-content -->
+    </div><!-- /card -->
+  </div><!-- /result-panel -->
+
+</main>
+
+<footer>
+  Built with Flask · scikit-learn · Gradient Boosting &nbsp;|&nbsp; House Price Prediction Demo
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
